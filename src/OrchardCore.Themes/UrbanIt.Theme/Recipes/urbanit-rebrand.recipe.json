@@ -1,0 +1,118 @@
+{
+  "name": "urbanit-rebrand",
+  "displayName": "urbanit rebrand (2026)",
+  "description": "Switches urbanit.gr to the UrbanIt.Theme brand theme. Retires the Menu, Footer and Set Default Layout widgets (now part of the theme) to a never-shown 'Retired' layer as new versions, and replaces the TitlePart template that printed a stray @Model. Content text is unchanged; nothing is deleted.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "urbanit"
+  ],
+  "tags": [
+    "urbanit",
+    "rebrand"
+  ],
+  "steps": [
+    {
+      "name": "Feature",
+      "enable": [
+        "UrbanIt.Theme"
+      ],
+      "disable": []
+    },
+    {
+      "name": "Themes",
+      "Site": "UrbanIt.Theme",
+      "Admin": "TheAdmin"
+    },
+    {
+      "name": "Layers",
+      "Layers": [
+        {
+          "Name": "Retired",
+          "Description": "Widgets replaced by UrbanIt.Theme (header, footer, layout switch). Never shown; kept for reference.",
+          "LayerRule": {
+            "ConditionId": "4urbanitretiredrule2026aa01",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.BooleanCondition, OrchardCore.Rules",
+                "Name": "BooleanCondition",
+                "ConditionId": "4urbanitretiredcond2026aa01",
+                "Value": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "data": [
+        {
+          "ContentItemId": "483b2z4awpq6g0w2swf9pjs5cv",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Menu",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "    <nav class=\"navbar navbar-expand-lg\">\r\n        <div class=\"container\">\r\n            <a class=\"navbar-brand roboto-slab-600\" href=\"/\">urbanit (aka Sotirios Roussos)</a>\r\n            <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\r\n                <span class=\"navbar-toggler-icon\"></span>\r\n            </button>\r\n            <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\r\n                <ul class=\"navbar-nav ms-auto\">\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/\" title=\"home\" data-title=\"//home//\">cd /</a>\r\n                    </li>                  \r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/whoami\" title=\"about\" data-title=\"//about//\">whoami</a>\r\n                    </li>\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/blog\" title=\"blog\" data-title=\"//blog//\">journal -xe</a>\r\n                    </li>\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/contact\" title=\"contact\" data-title=\"//contact//\">ifconfig -a</a>\r\n                    </li>\r\n                </ul>\r\n            </div>\r\n        </div>\r\n    </nav>"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 1,
+            "Zone": "Header",
+            "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4rbyb0a6j07kwysk55f1yajymg",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Footer",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "    <footer>\r\n        <div class=\"container\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-6\">\r\n                    <h5 style=\"font-weight: 600; margin-bottom: 1rem;\" class=\"roboto-slab-600\">urbanit (aka Sotirios Roussos)</h5>\r\n                    <div class=\"social-links\">\r\n                        <a href=\"https://github.com/urbanit/\" target=\"_blank\"><i class=\"fab fa-github\"></i></a>\r\n                        <a href=\"https://x.com/urbanit\" target=\"_blank\"><i class=\"fab fa-twitter\"></i></a>\r\n                        <a href=\"https://www.linkedin.com/in/urbanit/\" target=\"_blank\"><i class=\"fab fa-linkedin\"></i></a>\r\n                        <a href=\"#\" class=\"d-none\"><i class=\"fas fa-rss\"></i></a>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-6\">\r\n                    <div class=\"footer-links\" style=\"justify-content: flex-end;\">\r\n                        <a href=\"/privacy-policy\">Privacy Policy</a>\r\n                        <a href=\"/terms\">Terms</a>\r\n                        <a href=\"#\" class=\"d-none\">RSS</a>\r\n                    </div>\r\n                    <p style=\"text-align: right; color: var(--text-secondary);\">\r\n                        © 2026 urbanit.gr. All rights reserved.\r\n                    </p>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </footer>"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 3,
+            "Zone": "Footer",
+            "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4g9e3j5ye78wav9w1gnxafx3dn",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Set Default Layout",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "{% layout \"Default\" %}"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Footer",
+            "Layer": "Retired"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "Templates": {
+        "TitlePart": {
+          "Content": "{% comment %} Titles are rendered by UrbanIt.Theme where a page needs one (blog posts). Pages carry their own headings. {% endcomment %}",
+          "Description": "urbanit: hides TitlePart output; replaces the old template that printed a stray @Model."
+        }
+      }
+    }
+  ]
+}

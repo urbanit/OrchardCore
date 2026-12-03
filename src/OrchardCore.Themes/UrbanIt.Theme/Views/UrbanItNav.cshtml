@@ -1,0 +1,38 @@
+@{
+    // Same four destinations and routes as before. Plain labels carry the meaning;
+    // the original terminal commands stay as small mono hints (the engineer's wink).
+    var items = new[]
+    {
+        (Href: "/", Label: "Home", Hint: "cd /"),
+        (Href: "/whoami", Label: "About", Hint: "whoami"),
+        (Href: "/blog", Label: "Blog", Hint: "journal -xe"),
+        (Href: "/contact", Label: "Contact", Hint: "ifconfig -a"),
+    };
+
+    var path = Context.Request.Path.Value?.TrimEnd('/') ?? string.Empty;
+    bool IsCurrent(string href) => href == "/"
+        ? path.Length == 0
+        : path.Equals(href, StringComparison.OrdinalIgnoreCase) || path.StartsWith(href + "/", StringComparison.OrdinalIgnoreCase);
+}
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+    <div class="container">
+        <a class="navbar-brand site-brand" href="~/">
+            <shape type="UrbanItLogo" />
+        </a>
+        <button class="navbar-toggler site-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav-items" aria-controls="site-nav-items" aria-expanded="false">Menu</button>
+        <div class="collapse navbar-collapse" id="site-nav-items">
+            <ul class="navbar-nav ms-auto">
+                @foreach (var item in items)
+                {
+                    var current = IsCurrent(item.Href);
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Content("~" + item.Href)" aria-current="@(current ? "page" : null)">
+                            <span class="nav-label">@item.Label</span>
+                            <span class="nav-hint" aria-hidden="true">@item.Hint</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

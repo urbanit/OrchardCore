@@ -1,0 +1,22 @@
+@using OrchardCore.Mvc.Utilities
+@*
+    A blog post: Literata body text at a ~68ch reading measure. The post title is shown here because the
+    site's TitlePart template hides titles everywhere (pages carry their own headings, posts do not).
+*@
+<div class="container page-container">
+    <article class="content-item blog-post prose">
+        <header class="post-header">
+            <h1 class="post-title">@Model.ContentItem.DisplayText</h1>
+            @await DisplayAsync(Model.Header)
+            @if (Model.Meta != null)
+            {
+                <div class="metadata">@await DisplayAsync(Model.Meta)</div>
+            }
+        </header>
+        @await DisplayAsync(Model.Content)
+        @if (Model.Footer != null)
+        {
+            <footer>@await DisplayAsync(Model.Footer)</footer>
+        }
+    </article>
+</div>

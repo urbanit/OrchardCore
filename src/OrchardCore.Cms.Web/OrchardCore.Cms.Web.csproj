@@ -36,6 +36,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OrchardCore.Themes\Bootstrap5.OrchardCore\Bootstrap5.OrchardCore.csproj" />
+    <ProjectReference Include="..\OrchardCore.Themes\UrbanIt.Theme\UrbanIt.Theme.csproj" />
     <ProjectReference Include="..\OrchardCore\OrchardCore.Application.Cms.Targets\OrchardCore.Application.Cms.Targets.csproj" />
     <ProjectReference Include="..\OrchardCore\OrchardCore.Logging.NLog\OrchardCore.Logging.NLog.csproj" />
   </ItemGroup>
