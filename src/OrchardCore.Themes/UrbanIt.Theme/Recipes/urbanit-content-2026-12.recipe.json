@@ -1,0 +1,700 @@
+{
+  "name": "urbanit-content-2026-12",
+  "displayName": "urbanit content (December 2026)",
+  "description": "Applies the approved English copy: hero lead, a \"What I help with\" section on the home page, About, Contact (channel notes, .eu mailto fix), Terms of use, Privacy policy, the journal and Socrates posts, and a new Plato post. Attaches the SEO part to page and post types for meta descriptions. Each change is a new version of the existing item; URLs are unchanged; nothing is deleted.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "urbanit"
+  ],
+  "tags": [
+    "urbanit",
+    "content"
+  ],
+  "steps": [
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "LiquidPage",
+          "DisplayName": "LiquidPage",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            },
+            "FullTextAspectSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "LiquidPage",
+              "Name": "LiquidPage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "ShowHomepageOption": true
+                },
+                "LuceneContentIndexSettings": {}
+              }
+            },
+            {
+              "PartName": "LiquidPart",
+              "Name": "LiquidPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FlowPage",
+          "DisplayName": "FlowPage",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            },
+            "FullTextAspectSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "FlowPage",
+              "Name": "FlowPage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "ShowHomepageOption": true
+                },
+                "LuceneContentIndexSettings": {}
+              }
+            },
+            {
+              "PartName": "FlowPart",
+              "Name": "FlowPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "BlogPost",
+          "DisplayName": "Blog Post",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": false,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "BlogPost",
+              "Name": "BlogPost",
+              "Settings": {}
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": false,
+                  "Pattern": "{{ Model.ContentItem | container | display_text | slugify }}/{{ Model.ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "AllowUpdatePath": true,
+                  "AllowDisabled": false,
+                  "AllowRouteContainedItems": false,
+                  "ManageContainedItemRoutes": false,
+                  "AllowAbsolutePath": false
+                },
+                "LuceneContentIndexSettings": {
+                  "Included": false,
+                  "Stored": false,
+                  "Keyword": false
+                }
+              }
+            },
+            {
+              "PartName": "CommonPart",
+              "Name": "CommonPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "MarkDownPage",
+          "DisplayName": "MarkDownPage",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            },
+            "FullTextAspectSettings": {}
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "MarkDownPage",
+              "Name": "MarkDownPage",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "ShowHomepageOption": true
+                },
+                "LuceneContentIndexSettings": {}
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": []
+    },
+    {
+      "name": "Content",
+      "data": [
+        {
+          "ContentItemId": "4c3c67a5bqn491a2c2fn0dkp4s",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Hero",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-12-03T16:29:51.0892579Z",
+          "CreatedUtc": "2026-12-03T16:29:51.0876069Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "localadmin",
+          "LiquidWidget": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Content",
+            "Layer": "HomePage"
+          },
+          "LiquidPart": {
+            "Liquid": "    <section id=\"home\" class=\"hero-section\">\r\n        <div class=\"container\">\r\n            <div class=\"row align-items-center\">\r\n                <div class=\"col-lg-8\">\r\n                    <div class=\"hero-content\">\r\n                        <h1 class=\"hero-title\">Sotirios Roussos</h1>\r\n                        <p class=\"hero-subtitle\">Independent AI &amp; technology advisor</p>\r\n                        <p class=\"lead\">I help teams decide what to build with AI, data and spatial systems — and build it to human measure. Twenty-five years from startup to enterprise, now through urbanit.</p>\r\n                        \r\n                        <div class=\"hero-stats d-none\">\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Years Experience</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">100+</span>\r\n                                <span class=\"stat-label\">Projects Delivered</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Team Members Led</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">30%</span>\r\n                                <span class=\"stat-label\">Reduced Time-to-Market</span>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </section>\r\n"
+          }
+        },
+        {
+          "ContentItemId": "4urbanithomehelp2026dec01",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "What I help with",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "localadmin",
+          "LiquidWidget": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 3,
+            "Zone": "Content",
+            "Layer": "HomePage"
+          },
+          "LiquidPart": {
+            "Liquid": "<section class=\"content-section home-help\">\n    <div class=\"container\">\n        <div class=\"content-card\">\n            <h2>What I help with</h2>\n            <ul>\n            <li><strong>AI and agents.</strong> When to use AI, how, and to what extent. From the business problem to an agentic design, with agents, orchestration and MCP where they earn their place.</li>\n            <li><strong>Software architecture.</strong> From design to implementation and deployment, in the cloud, on-prem or hybrid. Good practice, and never one solution for every case.</li>\n            <li><strong>Big data.</strong> Distributed processing, storage and analytics, built for performance and for finding the correlations that matter.</li>\n            <li><strong>Spatial intelligence.</strong> Geospatial analysis that moves from the overview down to the detail, and back up again.</li>\n            <li><strong>Teams and processes.</strong> Agentic software delivery, and a simple but mighty loop: data, anomaly detection, root cause, recommendations, actions, validation.</li>\n            </ul>\n            <p><a href=\"/contact\">Tell me what you're working on</a>. I reply within 48 hours.</p>\n        </div>\n    </div>\n</section>\n"
+          }
+        },
+        {
+          "ContentItemId": "4ezzvpxxh7wbz3xe3gk01b77c9",
+          "ContentType": "MarkDownPage",
+          "DisplayText": "Home",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2025-11-16T21:39:02.6858013Z",
+          "CreatedUtc": "2023-02-14T07:14:19.482557Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "MarkDownPage": {},
+          "AutoroutePart": {
+            "Path": "home",
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false
+          },
+          "MarkdownBodyPart": {
+            "Markdown": null
+          },
+          "TitlePart": {
+            "Title": "Home"
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Independent AI and technology advisor. I help teams decide what to build with AI, data and spatial systems, and build it to human measure.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4ym1259z69n0tyqgqt9kvjeg5w",
+          "ContentType": "FlowPage",
+          "DisplayText": "About",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2025-11-16T21:16:12.6536804Z",
+          "CreatedUtc": "2025-11-16T21:16:12.6337924Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "FlowPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "whoami"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4urbanitaboutbody2026dec01",
+                "ContentType": "LiquidWidget",
+                "Latest": false,
+                "Published": false,
+                "LiquidWidget": {},
+                "LiquidPart": {
+                  "Liquid": "<section class=\"hero\">\n    <div class=\"container\">\n        <h1>About</h1>\n    </div>\n</section>\n\n<main class=\"content-section\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col-lg-10 mx-auto\">\n                <div class=\"content-card\">\n                    <h2>Who I am</h2>\n                    <p>I'm Sotirios Roussos, a kid from Elefsina who became an engineer and never stopped reading philosophy.</p>\n                    <p>I studied engineering at the National Technical University of Athens and the University of Surrey, and I have written software for a living since 2000.</p>\n                    <p>Away from the screen: a lifelong basketball player, and music, from classical guitar and saxophone to a lot of listening.</p>\n                    <h2>What I do now</h2>\n                    <p>urbanit is my own practice. Through it I work as an independent AI and technology advisor, helping teams decide what to build with AI, data and spatial systems, and how far to take it.</p>\n                    <p>My work sits across five areas: AI and agents, software architecture, big data, spatial intelligence, and the teams and processes that hold them together. I work with telcos, software houses, startups and fintechs, big or small, and with anyone who respects the art of software.</p>\n                    <h2>How I work</h2>\n                    <p>It starts with a conversation about the problem, not the technology. If there is a fit, I propose an approach and we agree a statement of work: scope, rate, payment terms.</p>\n                    <p>Then come specs and a timeline, often a proof of concept, and then the real work, as an advisor, hands-on, or both. It ends with delivery and acceptance against what we agreed.</p>\n                    <p>One rule holds throughout: delivery belongs to your team, not to me. You should be able to run, change and own what we build long after I step back.</p>\n                    <p>I don't take on regulatory work, staffing or candidate interviews, or the setup and support of third-party tools. Augmented reality and model training: not yet.</p>\n                    <h2>Where I've been</h2>\n                    <p>My career reads better as a git graph than a straight line.</p>\n                    <ul>\n                    <li><strong>main, 2000–2009.</strong> Software engineer at kNET Solutions, Intracom NMS and CLMS, in Greece and the UK.</li>\n                    <li><strong>urbanit, 2009–2016.</strong> I founded urbanit and grew it to a team of about six and more than a hundred projects, from media to government and energy. We became the exclusive software house of one of Greece's major media groups, with platforms serving up to two million readers a month. Alongside, I worked as IT consultant to the Municipality of Elefsina, my home town.</li>\n                    <li><strong>stockholm, 2012–2014.</strong> CTO of Tatchit AB, building PlySocial, an early tool for social media managers, with a team across Greece and Sweden.</li>\n                    <li><strong>tts-wireless → amdocs, 2017–2026.</strong> I started a geospatial big data platform from an empty repository; it grew to more than 40 billion location records a day. After Amdocs acquired TTS Wireless, I became chief software architect, then director of customer-facing engineering for North America, then director of AI, big data and cloud in the CTO office. There I co-architected a Cognitive RAN solution for a Tier-1 European operator, connecting NVIDIA Omniverse digital-twin data with network data through LLMs and MCP.</li>\n                    <li><strong>merge, 2026.</strong> Everything comes back into urbanit, now as an independent advisory practice.</li>\n                    </ul>\n                    <h2>What I care about</h2>\n                    <p>Protagoras put it in four words: πάντων χρημάτων μέτρον ἄνθρωπος, the human is the measure of all things. I take it as a working rule. Technology is measured by the people it serves.</p>\n                    <p>In practice, zero touch is not the target. Full automation is one possibility, and sometimes it fits. What matters more is that people keep the knowledge, make or contribute to the decisions, and set the goals. That shapes the pattern I return to most, with people present at every step:</p>\n                    <p><em>data → anomaly detection → root cause analysis → recommendations → actions → validation</em></p>\n                    <p>No single solution fits every team. The right amount of technology is the amount your people can understand, trust and run.</p>\n                    <h2>Working with me</h2>\n                    <p>Have a problem worth a conversation? <a href=\"/contact\">Write to me</a> with what you are building and where it is stuck. I reply within 48 hours.</p>\n                </div>\n            </div>\n        </div>\n    </div>\n</main>\n"
+                },
+                "FlowMetadata": {
+                  "Alignment": "Justify",
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "TitlePart": {
+            "Title": "About"
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Sotirios Roussos, independent AI and technology advisor from Elefsina. Twenty-five years in software, from startups to Amdocs, now through urbanit.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4nsra0htbw921vxcaqb6jx1axn",
+          "ContentType": "FlowPage",
+          "DisplayText": "Contact",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-07-21T18:35:09.0891818Z",
+          "CreatedUtc": "2025-11-16T21:16:38.9681568Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "FlowPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "contact"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "4b47et6m458jayt17gw6dx9wcp",
+                "ContentItemVersionId": null,
+                "ContentType": "LiquidWidget",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": "2026-07-21T18:35:08.9227469Z",
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": null,
+                "Author": "admin",
+                "LiquidWidget": {},
+                "LiquidPart": {
+                  "Liquid": "<section class=\"hero\">\n    <div class=\"container\">\n        <h1>Contact</h1>\n    </div>\n</section>\n\n<main class=\"content-section\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col-lg-10 mx-auto\">\n                <div class=\"content-card\">\n                    <h2>Start a conversation</h2>\n                    <p>If you are weighing what to build with AI, data or spatial systems, or how far to take it, I would like to hear about it.</p>\n                    <p>Use whichever channel suits you. They all reach me.</p>\n                    <h3>A good first message</h3>\n                    <p>Keep it short. Tell me:</p>\n                    <ul>\n                    <li>what you are building, and for whom</li>\n                    <li>where it is stuck, or the decision in front of you</li>\n                    <li>your rough timing</li>\n                    <li>how you would like to talk: a call, a video meeting or in writing</li>\n                    </ul>\n                    <p>I reply within 48 hours. If there is a fit, the next step is a conversation, not a sales pitch.</p>\n                </div>\n            </div>\n        </div>\n    </div>\n</main>\n"
+                },
+                "FlowMetadata": {
+                  "Alignment": "Justify",
+                  "Size": 100
+                }
+              },
+              {
+                "ContentItemId": "4kwj56c09eamdxg6asj6ywg8xn",
+                "ContentItemVersionId": null,
+                "ContentType": "LiquidWidget",
+                "DisplayText": null,
+                "Latest": false,
+                "Published": false,
+                "ModifiedUtc": "2026-07-21T18:35:09.0677096Z",
+                "PublishedUtc": null,
+                "CreatedUtc": null,
+                "Owner": null,
+                "Author": "admin",
+                "LiquidWidget": {},
+                "LiquidPart": {
+                  "Liquid": "<div class=\"container mt-5\">\r\n  <div class=\"row\"><div class=\"col\">\r\n<div class=\"card\">\r\n  <div class=\"card-header\">\r\n    Contact information\r\n  </div>\r\n  <div class=\"card-body\">\r\n    <h5 class=\"card-title\">Mobile</h5>\r\n    <p><a class=\"card-text\" href=\"tel:+306949980524\">+30 694 99 80 524</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">Also on WhatsApp, Signal, Viber and SMS</cite>\r\n      </figcaption>\r\n       <h5 class=\"card-title\">Email</h5>\r\n    <p><a class=\"card-text\" href=\"mailto:sroussos@urbanit.gr\">sroussos@urbanit.gr</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">Also for Google Meet and Zoom calls</cite>\r\n      </figcaption>   \r\n           <h5 class=\"card-title\">Email</h5>\r\n    <p><a class=\"card-text\" href=\"mailto:sroussos@urbanit.eu\">sroussos@urbanit.eu</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">For Microsoft Teams calls</cite>\r\n      </figcaption> \r\n  </div>\r\n</div></div><div class=\"col\">\r\n<div class=\"card\">\r\n  <div class=\"card-header\">\r\n    Channels\r\n  </div>\r\n  <div class=\"card-body\">\r\n    <h5 class=\"card-title\">LinkedIn</h5>\r\n    <p><a class=\"card-text\" href=\"https://www.linkedin.com/in/urbanit/\" target=\"_blank\" rel=\"noopener\">urbanit</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">Tech posts and news from my work</cite>\r\n      </figcaption> \r\n    <h5 class=\"card-title\">X</h5>\r\n    <p><a class=\"card-text\" href=\"https://x.com/urbanit\" target=\"_blank\" rel=\"noopener\">urbanit</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">All posts are mine alone</cite>\r\n      </figcaption>     \r\n     <h5 class=\"card-title\">GitHub</h5>\r\n    <p><a class=\"card-text\" href=\"https://github.com/urbanit/\" target=\"_blank\" rel=\"noopener\">urbanit</a></p>\r\n      <figcaption class=\"blockquote-footer\">\r\n        <cite title=\"messaging\">code.coffee.sleep.repeat</cite>\r\n      </figcaption>     \r\n  </div>\r\n</div>\r\n    </div></div></div>"
+                },
+                "FlowMetadata": {
+                  "Alignment": "Justify",
+                  "Size": 100
+                }
+              }
+            ]
+          },
+          "TitlePart": {
+            "Title": "Contact"
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Write to Sotirios Roussos by email, phone, WhatsApp, Signal, Teams, Meet or Zoom. Tell me what you're building; I reply within 48 hours.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4trkryc41esfwrnm87t48h26dj",
+          "ContentType": "LiquidPage",
+          "DisplayText": "Terms of use",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2025-11-16T22:12:03.5680111Z",
+          "CreatedUtc": "2025-11-16T22:12:03.5469056Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "LiquidPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "terms"
+          },
+          "LiquidPart": {
+            "Liquid": "<section class=\"hero\">\n    <div class=\"container\">\n        <h1>Terms of use</h1>\n    </div>\n</section>\n\n<main class=\"content-section\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col-lg-10 mx-auto\">\n                <div class=\"content-card\">\n                    <div class=\"last-updated\">\n                        Last updated: 3 December 2026\n                    </div>\n\n                    <p>These terms cover your use of this website. They are short on purpose. If anything is unclear, <a href=\"/contact\">write to me</a>.</p>\n                    <h2>Who runs this site</h2>\n                    <p>urbanit.gr is operated by URBANIT Single Member P.C. (URBANIT Μονοπρόσωπη Ι.Κ.Ε.), represented by its owner and legal representative, Sotirios Roussos.</p>\n                    <p>Keleou 9, 19200 Elefsina, Greece<br>\n                    Email: <a href=\"mailto:sroussos@urbanit.gr\">sroussos@urbanit.gr</a><br>\n                    G.E.MI.: 196282609000<br>\n                    VAT: EL803407483</p>\n                    <h2>What this site is</h2>\n                    <p>This is the website of an independent AI and technology advisory practice. It describes the work, publishes a blog and lets you get in touch.</p>\n                    <p>Nothing is sold through this site. Any work is agreed separately, in writing, under its own statement of work. These terms do not cover that work.</p>\n                    <h2>Using the site</h2>\n                    <p>You are welcome to read, share links and contact me. Please do not try to disrupt the site, access what is not meant to be public, copy it at scale with automated tools, or pretend to be someone else.</p>\n                    <h2>Content and copyright</h2>\n                    <p>The text, design and the urbanit name and logo belong to URBANIT Single Member P.C. unless stated otherwise. You may quote short passages with attribution and a link back.</p>\n                    <p>Code published on <a href=\"https://github.com/urbanit\" target=\"_blank\" rel=\"noopener\">GitHub</a> is covered by the licence in each repository. Third-party material remains with its owners.</p>\n                    <h2>Not professional advice</h2>\n                    <p>The articles here share views and experience. They are not advice for your particular situation. Advice comes only through an agreed engagement.</p>\n                    <h2>Links to other sites</h2>\n                    <p>Links to other websites are there for convenience. I do not control those sites and am not responsible for their content or their privacy practices.</p>\n                    <h2>Liability</h2>\n                    <p>The site is provided as it is. I work to keep it accurate and available, but I cannot guarantee either.</p>\n                    <p>To the extent the law allows, URBANIT Single Member P.C. is not liable for losses arising from your use of the site. Nothing here limits any liability that cannot be limited by law, or any rights you have as a consumer.</p>\n                    <h2>Privacy</h2>\n                    <p>How personal data is handled is described in the <a href=\"/privacy-policy\">privacy policy</a>.</p>\n                    <h2>Changes</h2>\n                    <p>These terms may change as the practice does. The current version is always on this page, with its date at the top.</p>\n                    <h2>Governing law</h2>\n                    <p>These terms are governed by Greek law. Disputes go to the courts of Greece, without affecting any right you have as a consumer to bring a claim in your country of residence within the EU.</p>\n                    <h2>Language</h2>\n                    <p>If these terms are published in more than one language, the English version prevails.</p>\n                </div>\n            </div>\n        </div>\n    </div>\n</main>\n"
+          },
+          "TitlePart": {
+            "Title": "Terms of use"
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "The terms for using urbanit.gr, the website of URBANIT Single Member P.C., Sotirios Roussos's independent AI and technology practice.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4he1nyjw4kws46rv5tksngpwcy",
+          "ContentType": "LiquidPage",
+          "DisplayText": "Privacy policy",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-12-03T16:29:51.0982979Z",
+          "CreatedUtc": "2026-12-03T16:29:51.0938509Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "localadmin",
+          "LiquidPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "privacy-policy"
+          },
+          "TitlePart": {
+            "Title": "Privacy policy"
+          },
+          "LiquidPart": {
+            "Liquid": "<section class=\"hero\">\n    <div class=\"container\">\n        <h1>Privacy policy</h1>\n    </div>\n</section>\n\n<main class=\"content-section\">\n    <div class=\"container\">\n        <div class=\"row\">\n            <div class=\"col-lg-10 mx-auto\">\n                <div class=\"content-card\">\n                    <div class=\"last-updated\">\n                        Last updated: 3 December 2026\n                    </div>\n\n                    <p><strong>In short:</strong> this website collects no personal data unless you agree to analytics cookies, which stay off until you choose “Accept”. This privacy policy explains how data is handled, in line with the General Data Protection Regulation (GDPR) and Greek data protection law.</p>\n                    <h2>1. Introduction</h2>\n                    <p>This privacy policy explains how this website, urbanit.gr, handles information when you visit it. I follow the applicable EU and Greek data protection rules.</p>\n                    <p>Data controller:<br>\n                    Sotirios Roussos<br>\n                    Keleou 9, 19200 Elefsina, Greece<br>\n                    Email: <a href=\"mailto:sroussos@urbanit.gr\">sroussos@urbanit.gr</a></p>\n                    <h2>2. What data I collect</h2>\n                    <p>Without your consent, I do not collect, store or process any personal data from visitors to this website.</p>\n                    <p>If you accept analytics cookies, Google Analytics (loaded through Google Tag Manager) collects pseudonymous usage data: the pages you view, your approximate location (derived from your IP address), your device and browser type, and how you arrived at the site. I use it only to see which pages are read. I do not use it for advertising or combine it with other data, and Google’s advertising features are switched off.</p>\n                    <p>I do not:</p>\n                    <ul>\n                    <li>set any cookies or run any analytics before you choose “Accept”</li>\n                    <li>use advertising, remarketing or social media pixels</li>\n                    <li>collect names, email addresses or contact details through forms</li>\n                    <li>sell or share your data with anyone for marketing</li>\n                    <li>store any personal information in my own databases</li>\n                    </ul>\n                    <h2>3. Server logs</h2>\n                    <p>The web hosting provider may automatically collect standard server log information as part of its normal operations. This technical data may include:</p>\n                    <ul>\n                    <li>IP addresses</li>\n                    <li>browser type and version</li>\n                    <li>date and time of access</li>\n                    <li>pages visited</li>\n                    <li>referring website addresses</li>\n                    </ul>\n                    <p>These logs are kept by the hosting provider for security and technical purposes. I do not access, analyse or use them. Server logs are usually deleted automatically after a short retention period, according to the hosting provider’s policies.</p>\n                    <h2>4. Third-party services</h2>\n                    <p>This website links to external websites and social media platforms (GitHub, LinkedIn, X). Please note:</p>\n                    <ul>\n                    <li>I am not responsible for the privacy practices of external sites.</li>\n                    <li>External links take you to third-party websites governed by their own privacy policies.</li>\n                    <li>I do not embed third-party tracking scripts or widgets, except Google Tag Manager and Google Analytics, and only with your consent (see sections 6 and 7).</li>\n                    </ul>\n                    <h2>5. If you contact me</h2>\n                    <p>If you contact me by email or social media, using the details on this website, anything you choose to share is handled in line with GDPR principles. I will:</p>\n                    <ul>\n                    <li>use your information only to respond to your enquiry</li>\n                    <li>not share your information with third parties</li>\n                    <li>delete your information once the enquiry is resolved, unless you ask otherwise</li>\n                    <li>respect your rights under GDPR (see section 8)</li>\n                    </ul>\n                    <h2>6. Cookies</h2>\n                    <p>This website sets no cookies of its own for visitors. The only cookies are Google Analytics cookies, and they are set only after you choose “Accept” in the cookie banner:</p>\n                    <ul>\n                    <li>_ga and _ga_* (Google Analytics): distinguish visits and sessions; kept for up to 2 years</li>\n                    </ul>\n                    <p>Your choice (accept or reject) is stored in your browser’s local storage, not in a cookie, for 12 months; after that you are asked again. You can change your mind at any time with “Cookie settings” at the bottom of every page. Rejecting after you have accepted removes the analytics cookies.</p>\n                    <p>Legal basis: your consent (Article 6(1)(a) GDPR). You can withdraw it at any time, as easily as you gave it.</p>\n                    <h2>7. Google Analytics</h2>\n                    <p>If you consent, usage data is processed by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, as my processor. Data may be transferred to Google LLC in the United States, which is certified under the EU–US Data Privacy Framework. Google Analytics keeps this data for at most 14 months. See <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google’s privacy policy</a>.</p>\n                    <h2>8. Your rights under GDPR</h2>\n                    <p>You have the following rights under the GDPR for any personal data I process about you, whether from analytics you consented to or from contacting me directly:</p>\n                    <ul>\n                    <li><strong>Access:</strong> you can ask what personal data I hold about you.</li>\n                    <li><strong>Rectification:</strong> you can ask me to correct inaccurate data.</li>\n                    <li><strong>Erasure:</strong> you can ask me to delete your personal data.</li>\n                    <li><strong>Restriction:</strong> you can ask me to limit how I use your data.</li>\n                    <li><strong>Data portability:</strong> you can ask for a copy of your data in a structured format.</li>\n                    <li><strong>Objection:</strong> you can object to my processing of your personal data.</li>\n                    <li><strong>Withdrawing consent:</strong> you can withdraw consent at any time; for analytics, use “Cookie settings” at the bottom of every page.</li>\n                    </ul>\n                    <p>To exercise any of these rights, write to me at <a href=\"mailto:sroussos@urbanit.gr\">sroussos@urbanit.gr</a>.</p>\n                    <h2>9. Data security</h2>\n                    <p>I take reasonable technical measures to keep this website secure:</p>\n                    <ul>\n                    <li>The website is served over HTTPS (an encrypted connection).</li>\n                    <li>The website software and hosting environment are kept up to date.</li>\n                    <li>Visitors’ personal data is not stored in my own databases.</li>\n                    </ul>\n                    <h2>10. International data transfers</h2>\n                    <p>This website is hosted within the European Union, or with providers that comply with GDPR requirements. If you accept analytics cookies, data may be transferred to the United States as described in section 7. Otherwise, no personal data is transferred outside the EU/EEA.</p>\n                    <h2>11. Children’s privacy</h2>\n                    <p>This website does not target, or knowingly collect information from, children under 16.</p>\n                    <h2>12. Changes to this privacy policy</h2>\n                    <p>I may update this privacy policy from time to time. Any changes are posted on this page with an updated “Last updated” date.</p>\n                    <h2>13. Supervisory authority</h2>\n                    <p>If you believe your personal data has not been handled in line with the GDPR, you have the right to lodge a complaint with the Hellenic Data Protection Authority:</p>\n                    <p>Hellenic Data Protection Authority<br>\n                    Kifisias Ave. 1-3, 115 23 Athens, Greece<br>\n                    Tel: +30 210 6475 600<br>\n                    Email: <a href=\"mailto:contact@dpa.gr\">contact@dpa.gr</a><br>\n                    Website: <a href=\"https://www.dpa.gr\" target=\"_blank\" rel=\"noopener\">www.dpa.gr</a></p>\n                    <h2>14. Contact</h2>\n                    <p>For any question about this privacy policy or how data is handled here, write to me:</p>\n                    <p>Email: <a href=\"mailto:sroussos@urbanit.gr\">sroussos@urbanit.gr</a><br>\n                    Address: Keleou 9, 19200 Elefsina, Greece</p>\n                    <p><strong>In summary:</strong> no tracking unless you say yes. Analytics cookies stay off until you choose “Accept”, and you can change your mind at any time from “Cookie settings”.</p>\n                </div>\n            </div>\n        </div>\n    </div>\n</main>\n"
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "How urbanit.gr handles personal data: no tracking unless you accept analytics cookies, and your rights under GDPR.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "406w7y7yatjz1xc6chqmt0cxnm",
+          "ContentType": "BlogPost",
+          "DisplayText": "Why I keep a journal",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-07-21T18:12:55.0701804Z",
+          "CreatedUtc": "2026-07-21T18:10:27.4099932Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "BlogPost": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "blog/hello-world"
+          },
+          "CommonPart": {},
+          "HtmlBodyPart": {
+            "Html": "<p>Most of what I have learned in twenty-five years of software, I learned by getting something wrong and working out why. This journal is where I write that down.</p>\n<p>The menu calls it <em>journal -xe</em>, and the name is honest. In a terminal, journalctl -xe jumps to the latest entries in the system log, with explanations attached. That is the idea here: notes from work in progress, with the reasoning left in.</p>\n<p>I will write about what fills my days. When AI earns its place in a system, and when it does not. Architecture decisions and what they cost later. Data at scale, spatial problems, and how teams change when agents join the work.</p>\n<p>I will also write about the older ideas behind them. I read philosophy, and I keep finding that the Greeks argued about our problems long before we had the tools to cause them. The posts here so far are examples: Socrates and the Sophists on substance over appearance, and Plato on the character an AI transformation needs.</p>\n<p>A few rules I will hold myself to. No hype. No predictions dressed up as facts. Clients stay unnamed unless they agree otherwise. When I am not sure, I will say so.</p>\n<p>The measure is the same as for everything at urbanit: whether it helps the people who read it. If something here is useful, or wrong, <a href=\"/contact\">tell me</a>.</p>"
+          },
+          "TitlePart": {
+            "Title": "Why I keep a journal"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "4sgmkv05hnt1e4kpaxrpbhagc6",
+            "ListContentType": "Blog",
+            "Order": 0
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Why I keep a journal on urbanit.gr: notes from work in progress on AI, architecture, data and spatial systems, with the reasoning left in.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4wmxfghvfha3826hmtgyfnkwcd",
+          "ContentType": "BlogPost",
+          "DisplayText": "Socrates vs. the Sophists: a 2,500-year-old lesson for tech companies",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-07-21T18:32:00.6247229Z",
+          "CreatedUtc": "2026-07-21T18:32:00.6088668Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "BlogPost": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "blog/socrates-vs-the-sophists-a-2-500-year-old-lesson-for-tech-companies"
+          },
+          "CommonPart": {},
+          "HtmlBodyPart": {
+            "Html": "<div>\n      \n                  \n    <div>\n      <div dir=\"ltr\" class=\"reader-article-content reader-article-content--content-blocks\">\n          \n\n      <div class=\"reader-content-blocks-container\">\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      In ancient Athens, the Sophists perfected the art of looking impressive. They charged hefty fees to teach rhetoric, confidence, and how to dominate any room—regardless of truth.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      Socrates took a different path. He asked hard questions, admitted what he didn't know, and cared about wisdom over performance.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      Two thousand years later, that same tension defines modern tech culture.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      <strong>We've built a \"Visibility Trap\" where the loudest voices are mistaken for the most valuable.</strong>\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      We over-index on:\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n            </p><ul><li>Polished slide decks and buzzword fluency</li><li>The ability to \"drive alignment\" while shipping nothing</li><li>High-visibility wins that lack long-term substance</li></ul>\n\n    <p></p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      We under-value:\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n            </p><ul><li>The engineer who prevents outages no one ever hears about</li><li>The support lead who spots patterns before dashboards do</li><li>The product thinker who challenges assumptions instead of nodding along</li></ul>\n\n    <p></p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      These quiet problem-solvers—our modern Socratics—aren't loud or flashy. But they're useful. They solve real problems. They build foundations of stone while the Sophists build empires of cards.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      <strong>Here's the uncomfortable truth:</strong><span class=\"white-space-pre\"> </span>Companies that reward appearance over impact, credentials over contribution, and presentation skills over problem-solving don't just lose their best people—they lose their competitive edge.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      The Sophists were eventually forgotten by history. Socrates' philosophy survived millennia.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      <strong>The lesson is old, but the stakes are new.</strong><span class=\"white-space-pre\"> </span>Tech moves too fast for us to confuse polish with impact.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      The best companies don't ask, \"Who impressed us today?\"\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      They ask, \"What actually improved because of this person?\"\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      <strong>Your challenge this week:</strong><span class=\"white-space-pre\"> </span>Look past the rhetoric. Find the person making things work behind the scenes and give them the credit they've earned.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      The future belongs to teams that reward usefulness over appearance.\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      #Leadership #TechCulture #EngineeringExcellence #ImpactOverImage #Management #SubstanceOverStyle #WorkplaceWisdom #OrganizationalHealth #ProductLeadership #CompanyValues\n    </p>\n\n  \n\n\n\n\n\n\n            \n        \n    <p class=\"ember-view reader-text-block__paragraph\">\n      <span class=\"white-space-pre\"> </span>\n    </p>\n\n  \n\n\n\n\n\n\n      </div>\n  \n      </div>\n\n\n      \n    </div>\n  \n                \n    </div>"
+          },
+          "TitlePart": {
+            "Title": "Socrates vs. the Sophists: a 2,500-year-old lesson for tech companies"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "4sgmkv05hnt1e4kpaxrpbhagc6",
+            "ListContentType": "Blog",
+            "Order": 0
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Ancient Athens rewarded looking wise over being wise; many tech companies still do, and it costs them their most useful people.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        },
+        {
+          "ContentItemId": "4urbanitplatopost2026apr26",
+          "ContentType": "BlogPost",
+          "DisplayText": "What Plato can teach us about the AI revolution",
+          "Latest": true,
+          "Published": true,
+          "PublishedUtc": "2026-04-26T09:00:00Z",
+          "CreatedUtc": "2026-04-26T09:00:00Z",
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "Author": "admin",
+          "BlogPost": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "blog/what-plato-can-teach-us-about-the-ai-revolution"
+          },
+          "CommonPart": {},
+          "HtmlBodyPart": {
+            "Html": "<p>Plato walks into a board meeting. He looks at the agenda: \"AI strategy. Cost optimization. Automation roadmap.\" He turns to the CEO.</p>\n<p><strong>Plato:</strong> You are building a new city. Tell me, does it have wisdom?</p>\n<p><strong>CEO:</strong> We have a Chief AI Officer and a three-year roadmap.</p>\n<p><strong>Plato:</strong> That is not wisdom. That is a plan. Wisdom knows why you build, not only how.</p>\n<p><strong>Plato:</strong> Does it have courage?</p>\n<p><strong>CEO:</strong> We're moving fast. First movers win.</p>\n<p><strong>Plato:</strong> Moving fast is not courage. Courage is changing what works today, because you know it will fail tomorrow. Courage is saying no when everyone else is saying yes.</p>\n<p><strong>Plato:</strong> Does it have temperance?</p>\n<p><strong>CEO:</strong> We automate everything we can. Efficiency is the goal.</p>\n<p><strong>Plato:</strong> Then you will automate your own judgment away. Temperance is knowing what should not be touched, even when you have the power to touch it.</p>\n<p><strong>Plato:</strong> And justice?</p>\n<p><strong>CEO:</strong> The shareholders are happy.</p>\n<p><strong>Plato:</strong> I didn't ask about the shareholders.</p>\n<h2>The four virtues</h2>\n<p>In the <em>Republic</em>, Plato argued that a great city, Kallipolis, is not built on power or wealth, but on the harmony of four virtues: wisdom, courage, temperance and justice.</p>\n<p>A fair objection: Kallipolis was hierarchical and static, with roles assigned at birth and classes fixed forever. That model has no place in 2026.</p>\n<p>But the distinction is worth making. We don't need Plato's architecture. We need his virtues: the character of Kallipolis, without its caste.</p>\n<h2>What lasts</h2>\n<p>The organizations that will endure this transition are not the ones with the best models. They are the ones led by people who know:</p>\n<ul>\n<li><strong>Why they're transforming.</strong> Wisdom is the ability to see beyond hype and choose AI initiatives that create real value.</li>\n<li><strong>What to let go of.</strong> Courage is the willingness to redesign processes, roles and decisions in the face of uncertainty.</li>\n<li><strong>Where to draw the line.</strong> Temperance is the balance between human judgment and algorithmic power.</li>\n<li><strong>Who bears the cost.</strong> Justice is the foundation of trust: fairness, transparency, accountability.</li>\n</ul>\n<p>Plato didn't have a roadmap. But he understood something most strategy decks miss: technology is never the hardest part. Character is.</p>\n<p>Organizations entering the AI-first era need their own internal constitution, a modern Kallipolis. I call it the AI-first Plato framework: a way to anchor technological acceleration in timeless principles that keep teams aligned, ethical and resilient.</p>\n<p>Which of these four virtues do you think is most lacking in AI transformation today? <a href=\"/contact\">Tell me</a>.</p>\n<p><em>First published on <a href=\"https://www.linkedin.com/pulse/what-plato-can-teach-us-ai-revolution-sotirios-roussos-ctpzf/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>, 26 April 2026.</em></p>"
+          },
+          "TitlePart": {
+            "Title": "What Plato can teach us about the AI revolution"
+          },
+          "ContainedPart": {
+            "ListContentItemId": "4sgmkv05hnt1e4kpaxrpbhagc6",
+            "ListContentType": "Blog",
+            "Order": 2
+          },
+          "SeoMetaPart": {
+            "PageTitle": "",
+            "Render": true,
+            "MetaDescription": "Plato asks a CEO whether an AI strategy has wisdom, courage, temperance and justice. The hard part of transformation is character, not technology.",
+            "MetaKeywords": "",
+            "Canonical": "",
+            "MetaRobots": "",
+            "CustomMetaTags": []
+          }
+        }
+      ]
+    }
+  ]
+}
