@@ -1,0 +1,13 @@
+{
+  "name": "urbanit",
+  "short_name": "urbanit",
+  "description": "τεχνολογία με ανθρώπινο μέτρο · technology, to human measure",
+  "icons": [
+    { "src": "img/urbanit-symbol-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/urbanit-symbol-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8"
+}

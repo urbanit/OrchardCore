@@ -1,0 +1,158 @@
+{
+  "name": "urbanit-rebrand",
+  "displayName": "urbanit rebrand (2026)",
+  "description": "Switches urbanit.gr to the UrbanIt.Theme brand theme. Retires the Menu, Footer and Set Default Layout widgets (now part of the theme) to a never-shown 'Retired' layer as new versions, and replaces the TitlePart template that printed a stray @Model. Updates the home hero to the advisor wording and the privacy policy to cover consent-based Google Analytics (each as a new version); other content text is unchanged; nothing is deleted.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "urbanit"
+  ],
+  "tags": [
+    "urbanit",
+    "rebrand"
+  ],
+  "steps": [
+    {
+      "name": "Feature",
+      "enable": [
+        "UrbanIt.Theme"
+      ],
+      "disable": []
+    },
+    {
+      "name": "Themes",
+      "Site": "UrbanIt.Theme",
+      "Admin": "TheAdmin"
+    },
+    {
+      "name": "Layers",
+      "Layers": [
+        {
+          "Name": "Retired",
+          "Description": "Widgets replaced by UrbanIt.Theme (header, footer, layout switch). Never shown; kept for reference.",
+          "LayerRule": {
+            "ConditionId": "4urbanitretiredrule2026aa01",
+            "Conditions": [
+              {
+                "$type": "OrchardCore.Rules.Models.BooleanCondition, OrchardCore.Rules",
+                "Name": "BooleanCondition",
+                "ConditionId": "4urbanitretiredcond2026aa01",
+                "Value": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "data": [
+        {
+          "ContentItemId": "483b2z4awpq6g0w2swf9pjs5cv",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Menu",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "    <nav class=\"navbar navbar-expand-lg\">\r\n        <div class=\"container\">\r\n            <a class=\"navbar-brand roboto-slab-600\" href=\"/\">urbanit (aka Sotirios Roussos)</a>\r\n            <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\">\r\n                <span class=\"navbar-toggler-icon\"></span>\r\n            </button>\r\n            <div class=\"collapse navbar-collapse\" id=\"navbarNav\">\r\n                <ul class=\"navbar-nav ms-auto\">\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/\" title=\"home\" data-title=\"//home//\">cd /</a>\r\n                    </li>                  \r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/whoami\" title=\"about\" data-title=\"//about//\">whoami</a>\r\n                    </li>\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/blog\" title=\"blog\" data-title=\"//blog//\">journal -xe</a>\r\n                    </li>\r\n                    <li class=\"nav-item\">\r\n                        <a class=\"nav-link slide-title-trigger\" href=\"/contact\" title=\"contact\" data-title=\"//contact//\">ifconfig -a</a>\r\n                    </li>\r\n                </ul>\r\n            </div>\r\n        </div>\r\n    </nav>"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 1,
+            "Zone": "Header",
+            "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4rbyb0a6j07kwysk55f1yajymg",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Footer",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "    <footer>\r\n        <div class=\"container\">\r\n            <div class=\"row\">\r\n                <div class=\"col-md-6\">\r\n                    <h5 style=\"font-weight: 600; margin-bottom: 1rem;\" class=\"roboto-slab-600\">urbanit (aka Sotirios Roussos)</h5>\r\n                    <div class=\"social-links\">\r\n                        <a href=\"https://github.com/urbanit/\" target=\"_blank\"><i class=\"fab fa-github\"></i></a>\r\n                        <a href=\"https://x.com/urbanit\" target=\"_blank\"><i class=\"fab fa-twitter\"></i></a>\r\n                        <a href=\"https://www.linkedin.com/in/urbanit/\" target=\"_blank\"><i class=\"fab fa-linkedin\"></i></a>\r\n                        <a href=\"#\" class=\"d-none\"><i class=\"fas fa-rss\"></i></a>\r\n                    </div>\r\n                </div>\r\n                <div class=\"col-md-6\">\r\n                    <div class=\"footer-links\" style=\"justify-content: flex-end;\">\r\n                        <a href=\"/privacy-policy\">Privacy Policy</a>\r\n                        <a href=\"/terms\">Terms</a>\r\n                        <a href=\"#\" class=\"d-none\">RSS</a>\r\n                    </div>\r\n                    <p style=\"text-align: right; color: var(--text-secondary);\">\r\n                        © 2026 urbanit.gr. All rights reserved.\r\n                    </p>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </footer>"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 3,
+            "Zone": "Footer",
+            "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4g9e3j5ye78wav9w1gnxafx3dn",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Set Default Layout",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LiquidPart": {
+            "Liquid": "{% layout \"Default\" %}"
+          },
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Footer",
+            "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4c3c67a5bqn491a2c2fn0dkp4s",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Hero",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Content",
+            "Layer": "HomePage"
+          },
+          "LiquidPart": {
+            "Liquid": "    <section id=\"home\" class=\"hero-section\">\r\n        <div class=\"container\">\r\n            <div class=\"row align-items-center\">\r\n                <div class=\"col-lg-8\">\r\n                    <div class=\"hero-content\">\r\n                        <h1 class=\"hero-title\">Sotirios Roussos</h1>\r\n                        <p class=\"hero-subtitle\">Independent AI &amp; technology advisor</p>\r\n                        <p class=\"lead\">I help teams decide what to build with AI, data and spatial systems — and build it to human measure. Twenty years from startup to enterprise, now through urbanit.</p>\r\n                        \r\n                        <div class=\"hero-stats d-none\">\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Years Experience</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">100+</span>\r\n                                <span class=\"stat-label\">Projects Delivered</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Team Members Led</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">30%</span>\r\n                                <span class=\"stat-label\">Reduced Time-to-Market</span>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </section>\r\n"
+          }
+        },
+        {
+          "ContentItemId": "4he1nyjw4kws46rv5tksngpwcy",
+          "ContentType": "LiquidPage",
+          "DisplayText": "Privacy Policy",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidPage": {},
+          "AutoroutePart": {
+            "SetHomepage": false,
+            "Disabled": false,
+            "RouteContainedItems": false,
+            "Absolute": false,
+            "Path": "privacy-policy"
+          },
+          "TitlePart": {
+            "Title": "Privacy Policy"
+          },
+          "LiquidPart": {
+            "Liquid": "    <section class=\"hero\">\r\n        <div class=\"container\">\r\n            <h1>Privacy Policy</h1>\r\n            <p>Your privacy is important to us</p>\r\n        </div>\r\n    </section>\r\n\r\n    <!-- Content Section -->\r\n    <main class=\"content-section\">\r\n        <div class=\"container\">\r\n            <div class=\"row\">\r\n                <div class=\"col-lg-10 mx-auto\">\r\n                    <div class=\"content-card\">\r\n                        <div class=\"last-updated\">\r\n                            Last updated: December 3, 2026\r\n                        </div>\r\n\r\n                        <div class=\"info-box\">\r\n                            <p><strong>Important Notice:</strong> This is a personal website. It collects no personal data unless you agree to analytics cookies, which are off until you choose “Accept”. This Privacy Policy explains our data practices in line with the General Data Protection Regulation (GDPR) and Greek data protection laws.</p>\r\n                        </div>\r\n\r\n                        <h2>1. Introduction</h2>\r\n                        <p>This Privacy Policy explains how this website (\"we\", \"us\", or \"our\") handles information when you visit our website at urbanit.gr. We are committed to protecting your privacy and complying with applicable EU and Greek data protection regulations.</p>\r\n\r\n                        <p><strong>Data Controller:</strong><br>\r\n                        Sotirios Roussos<br>\r\n                        Keleou 9, 19200, Elefsina<br>\r\n                        Greece<br>\r\n                        Email: sroussos@urbanit.gr</p>\r\n\r\n                        <h2>2. What Data We Collect</h2>\r\n                        <p><strong>Without your consent, we do not collect, store, or process any personal data from visitors to this website.</strong></p>\r\n\r\n                        <p>If you accept analytics cookies, Google Analytics (loaded through Google Tag Manager) collects pseudonymous usage data: the pages you view, your approximate location (derived from your IP address), your device and browser type, and how you arrived at the site. We use it only to see which pages are read. We do not use it for advertising and do not combine it with other data, and Google’s advertising features are switched off.</p>\r\n\r\n                        <p>We do NOT:</p>\r\n                        <ul>\r\n                            <li>Set any cookies or run any analytics before you choose “Accept”</li>\r\n                            <li>Use advertising, remarketing, or social media pixels</li>\r\n                            <li>Collect names, email addresses, or contact information through forms</li>\r\n                            <li>Sell or share your data with anyone for marketing</li>\r\n                            <li>Store any personal information in our own databases</li>\r\n                        </ul>\r\n\r\n                        <h2>3. Server Logs</h2>\r\n                        <p>Our web hosting provider may automatically collect standard server log information as part of their normal operations. This technical data may include:</p>\r\n                        <ul>\r\n                            <li>IP addresses</li>\r\n                            <li>Browser type and version</li>\r\n                            <li>Date and time of access</li>\r\n                            <li>Pages visited</li>\r\n                            <li>Referring website addresses</li>\r\n                        </ul>\r\n                        <p>These logs are maintained by our hosting provider for security and technical purposes. We do not access, analyze, or use this information. Server logs are typically automatically deleted after a short retention period as per the hosting provider's policies.</p>\r\n\r\n                        <h2>4. Third-Party Services</h2>\r\n                        <p>This website may contain links to external websites and social media platforms (GitHub, LinkedIn, X). Please note:</p>\r\n                        <ul>\r\n                            <li>We are not responsible for the privacy practices of external sites</li>\r\n                            <li>Clicking on external links will take you to third-party websites governed by their own privacy policies</li>\r\n                            <li>We do not embed third-party tracking scripts or widgets, except Google Tag Manager and Google Analytics, and only with your consent (see sections 6 and 7)</li>\r\n                        </ul>\r\n\r\n                        <h2>5. Contact Information</h2>\r\n                        <p>If you contact us via email or social media using the contact details provided on this website, any information you choose to share with us will be handled in accordance with GDPR principles. We will:</p>\r\n                        <ul>\r\n                            <li>Only use your information to respond to your inquiry</li>\r\n                            <li>Not share your information with third parties</li>\r\n                            <li>Delete your information once the inquiry is resolved, unless you request otherwise</li>\r\n                            <li>Respect your rights under GDPR (see section 8)</li>\r\n                        </ul>\r\n\r\n                        <h2>6. Cookies</h2>\r\n                        <p>This website sets no cookies of its own for visitors. The only cookies are Google Analytics cookies, and they are set <strong>only after you choose “Accept”</strong> in the cookie banner:</p>\r\n                        <ul>\r\n                            <li><strong>_ga</strong> and <strong>_ga_*</strong> (Google Analytics): distinguish visits and sessions; kept for up to 2 years</li>\r\n                        </ul>\r\n                        <p>Your choice (accept or reject) is stored in your browser’s local storage, not in a cookie, for 12 months; after that we ask again. You can change your mind at any time with “Cookie settings” at the bottom of every page. Rejecting after you have accepted removes the analytics cookies.</p>\r\n                        <p><strong>Legal basis:</strong> your consent (Article 6(1)(a) GDPR). You can withdraw it at any time, as easily as you gave it.</p>\r\n\r\n                        <h2>7. Google Analytics</h2>\r\n                        <p>If you consent, usage data is processed by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, as our processor. Data may be transferred to Google LLC in the United States, which is certified under the EU–US Data Privacy Framework. Google Analytics keeps this data for at most 14 months. See Google’s privacy policy at <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">policies.google.com/privacy</a>.</p>\r\n\r\n                        <h2>8. Your Rights Under GDPR</h2>\r\n                        <p>You have the following rights under the General Data Protection Regulation (GDPR) for any personal data we process about you, whether from analytics you consented to or from contacting us directly:</p>\r\n                        <ul>\r\n                            <li><strong>Right of Access:</strong> You can request information about any personal data we hold about you</li>\r\n                            <li><strong>Right to Rectification:</strong> You can request correction of inaccurate data</li>\r\n                            <li><strong>Right to Erasure:</strong> You can request deletion of your personal data</li>\r\n                            <li><strong>Right to Restriction:</strong> You can request that we limit how we use your data</li>\r\n                            <li><strong>Right to Data Portability:</strong> You can request a copy of your data in a structured format</li>\r\n                            <li><strong>Right to Object:</strong> You can object to our processing of your personal data</li>\r\n                            <li><strong>Right to Withdraw Consent:</strong> You can withdraw consent at any time, for analytics with “Cookie settings” at the bottom of every page</li>\r\n                        </ul>\r\n                        <p>To exercise any of these rights, please contact us at sroussos@urbanit.gr.</p>\r\n\r\n                        <h2>9. Data Security</h2>\r\n                        <p>We take reasonable technical measures to ensure this website is secure:</p>\r\n                        <ul>\r\n                            <li>The website is served over HTTPS (encrypted connection)</li>\r\n                            <li>We keep our website software and hosting environment updated</li>\r\n                            <li>We do not store visitors’ personal data in our own databases</li>\r\n                        </ul>\r\n\r\n                        <h2>10. International Data Transfers</h2>\r\n                        <p>This website is hosted within the European Union (or with providers that comply with GDPR requirements). If you accept analytics cookies, data may be transferred to the United States as described in section 7. Otherwise, no personal data is transferred outside the EU/EEA.</p>\r\n\r\n                        <h2>11. Children's Privacy</h2>\r\n                        <p>This website does not target or knowingly collect information from children under 16 years of age.</p>\r\n\r\n                        <h2>12. Changes to This Privacy Policy</h2>\r\n                        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated \"Last updated\" date. We encourage you to review this Privacy Policy periodically.</p>\r\n\r\n                        <h2>13. Supervisory Authority</h2>\r\n                        <p>If you believe we have not handled your personal data in accordance with GDPR, you have the right to lodge a complaint with the Hellenic Data Protection Authority:</p>\r\n                        <p>\r\n                            <strong>Hellenic Data Protection Authority</strong><br>\r\n                            Kifisias Ave. 1-3, 115 23 Athens<br>\r\n                            Greece<br>\r\n                            Tel: +30 210 6475 600<br>\r\n                            Email: contact@dpa.gr<br>\r\n                            Website: <a href=\"https://www.dpa.gr\" target=\"_blank\">www.dpa.gr</a>\r\n                        </p>\r\n\r\n                        <h2>14. Contact Us</h2>\r\n                        <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us:</p>\r\n                        <p>\r\n                            <strong>Email:</strong> sroussos@urbanit.gr<br>\r\n                            <strong>Address:</strong> Keleou 9, 19200, Elefsina, Greece\r\n                        </p>\r\n\r\n                        <div class=\"info-box\" style=\"margin-top: 3rem;\">\r\n                            <p><strong>Summary:</strong> This is a simple personal website that respects your privacy. No tracking unless you say yes: analytics cookies are off until you choose “Accept”, and you can change your mind at any time from “Cookie settings”.</p>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </main>\r\n"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Templates",
+      "Templates": {
+        "TitlePart": {
+          "Content": "{% comment %} Titles are rendered by UrbanIt.Theme where a page needs one (blog posts). Pages carry their own headings. {% endcomment %}",
+          "Description": "urbanit: hides TitlePart output; replaces the old template that printed a stray @Model."
+        }
+      }
+    }
+  ]
+}

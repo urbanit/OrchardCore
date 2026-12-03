@@ -1,0 +1,32 @@
+@using OrchardCore.Settings
+@using UrbanIt.Theme
+@inject ISiteService SiteService
+@*
+    Cookie consent for analytics. Rendered only when this tenant has a Google Tag Manager container ID
+    (UrbanItAnalyticsSettings, set by Recipes/urbanit-analytics.recipe.json). Nothing is requested from Google
+    until the visitor chooses "Accept"; "Reject" is just as easy, and "Cookie settings" in the footer reopens this.
+    Hidden until consent.js runs, so without JavaScript there is no banner and no tracking.
+*@
+@{
+    var analytics = await SiteService.GetSettingsAsync<UrbanItAnalyticsSettings>();
+}
+@if (analytics.IsEnabled)
+{
+    <section class="consent" id="urbanit-consent" aria-labelledby="urbanit-consent-title" data-gtm-id="@analytics.GtmContainerId" hidden>
+        <div class="container consent-inner">
+            <div class="consent-text">
+                <h2 class="consent-title" id="urbanit-consent-title">Cookies</h2>
+                <p>
+                    With your consent, this site uses Google Analytics cookies to count visits and see which pages are read.
+                    No advertising cookies. You can change your mind at any time from “Cookie settings” at the bottom of every page.
+                    <a href="~/privacy-policy">Privacy policy</a>
+                </p>
+            </div>
+            <div class="consent-actions">
+                <button type="button" class="consent-button" data-urbanit-consent="reject">Reject</button>
+                <button type="button" class="consent-button" data-urbanit-consent="accept">Accept</button>
+            </div>
+        </div>
+    </section>
+    <script asp-name="urbanit-consent" at="Foot"></script>
+}

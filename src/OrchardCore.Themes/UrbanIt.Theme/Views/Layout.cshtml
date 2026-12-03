@@ -1,0 +1,62 @@
+@using OrchardCore.ResourceManagement
+@inject IResourceManager ResourceManager
+@{
+    var baseUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.PathBase}";
+    var ogImage = baseUrl + Url.Content("~/UrbanIt.Theme/img/og-image.png");
+
+    // Open Graph / Twitter image. Title, URL and site name keep coming from the existing SEO meta tags.
+    ResourceManager.RegisterMeta(new MetaEntry { Property = "og:image", Content = ogImage });
+    ResourceManager.RegisterMeta(new MetaEntry { Property = "og:image:width", Content = "1200" });
+    ResourceManager.RegisterMeta(new MetaEntry { Property = "og:image:height", Content = "630" });
+    ResourceManager.RegisterMeta(new MetaEntry { Property = "og:image:alt", Content = "urbanit — technology, to human measure" });
+    ResourceManager.RegisterMeta(new MetaEntry { Name = "twitter:card", Content = "summary_large_image" });
+    ResourceManager.RegisterMeta(new MetaEntry { Name = "twitter:image", Content = ogImage });
+}
+<!DOCTYPE html>
+<html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@RenderTitleSegments(Site.SiteName, "after")</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141618" media="(prefers-color-scheme: dark)" />
+
+    <link asp-src="~/UrbanIt.Theme/img/favicon.ico" rel="icon" sizes="any" asp-append-version="false" />
+    <link asp-src="~/UrbanIt.Theme/img/urbanit-symbol-32.png" rel="icon" type="image/png" sizes="32x32" asp-append-version="false" />
+    <link asp-src="~/UrbanIt.Theme/img/urbanit-symbol-180.png" rel="apple-touch-icon" sizes="180x180" asp-append-version="false" />
+    <link asp-src="~/UrbanIt.Theme/site.webmanifest" rel="manifest" asp-append-version="false" />
+
+    @* Preload the two text faces; the URLs match the @@font-face sources in urbanit-bootstrap.css exactly. *@
+    <link asp-src="~/UrbanIt.Theme/vendor/urbanit-bootstrap/fonts/Commissioner-Regular.woff2" rel="preload" as="font" type="font/woff2" crossorigin="anonymous" asp-append-version="false" />
+    <link asp-src="~/UrbanIt.Theme/vendor/urbanit-bootstrap/fonts/Literata-Regular.woff2" rel="preload" as="font" type="font/woff2" crossorigin="anonymous" asp-append-version="false" />
+
+    <script asp-name="urbanit-color-scheme" at="Head"></script>
+    <style asp-name="urbanit" at="Head"></style>
+    <script asp-name="bootstrap" version="5" at="Foot"></script>
+
+    <resources type="Header" />
+    @await RenderSectionAsync("HeadMeta", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <shape type="UrbanItConsent" />
+
+    <header class="site-header">
+        <shape type="UrbanItNav" />
+    </header>
+
+    @await RenderSectionAsync("Header", required: false)
+
+    <div id="content" class="site-content" tabindex="-1">
+        @await RenderSectionAsync("Messages", required: false)
+        @await RenderBodyAsync()
+    </div>
+
+    <shape type="UrbanItFooter" />
+    @await RenderSectionAsync("Footer", required: false)
+
+    <resources type="FootScript" />
+</body>
+</html>

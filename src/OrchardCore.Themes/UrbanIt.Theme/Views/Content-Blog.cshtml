@@ -1,0 +1,10 @@
+@* The blog index: the list of posts in a reading-width column. The heading is for screen readers only, as before it was hidden. *@
+<div class="container page-container">
+    <article class="content-item blog">
+        <header>
+            <h1 class="visually-hidden">@Model.ContentItem.DisplayText</h1>
+            @await DisplayAsync(Model.Header)
+        </header>
+        @await DisplayAsync(Model.Content)
+    </article>
+</div>

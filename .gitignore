@@ -211,3 +211,10 @@ src/Templates/**/content/**/.template.config/
 
 # BenchmarkDotNet artifacts
 BenchmarkDotNet.Artifacts
+
+# urbanit: local secrets and machine-specific settings (never commit)
+*.PublishSettings
+*.pubxml.user
+appsettings.*.local.json
+appsettings.local.json
+.local-admin.json
