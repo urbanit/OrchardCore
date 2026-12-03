@@ -1,0 +1,19 @@
+@using System.Text.Json.Nodes
+@using OrchardCore.ContentManagement.Utilities
+@*
+    Blog list summary: the post's meta description (SEO part) instead of the first 200 characters of the body.
+    Falls back to the body excerpt when a post has no meta description.
+*@
+@{
+    ContentItem contentItem = Model.ContentItem;
+    JsonObject data = contentItem.Content;
+    var summary = data?["SeoMetaPart"]?["MetaDescription"]?.GetValue<string>();
+}
+@if (!string.IsNullOrWhiteSpace(summary))
+{
+    <p class="post-summary">@summary</p>
+}
+else
+{
+    @Html.Raw(((string)Model.Html ?? string.Empty).RemoveTags(true).Ellipsize(200))
+}
