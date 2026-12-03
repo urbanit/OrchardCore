@@ -1,7 +1,7 @@
 {
   "name": "urbanit-rebrand",
   "displayName": "urbanit rebrand (2026)",
-  "description": "Switches urbanit.gr to the UrbanIt.Theme brand theme. Retires the Menu, Footer and Set Default Layout widgets (now part of the theme) to a never-shown 'Retired' layer as new versions, and replaces the TitlePart template that printed a stray @Model. Content text is unchanged; nothing is deleted.",
+  "description": "Switches urbanit.gr to the UrbanIt.Theme brand theme. Retires the Menu, Footer and Set Default Layout widgets (now part of the theme) to a never-shown 'Retired' layer as new versions, and replaces the TitlePart template that printed a stray @Model. Updates the home hero subtitle and lead to the advisor wording (as a new version); other content text is unchanged; nothing is deleted.",
   "author": "urbanit",
   "website": "https://urbanit.gr",
   "version": "1.0.0",
@@ -101,6 +101,24 @@
             "Position": 2,
             "Zone": "Footer",
             "Layer": "Retired"
+          }
+        },
+        {
+          "ContentItemId": "4c3c67a5bqn491a2c2fn0dkp4s",
+          "ContentType": "LiquidWidget",
+          "DisplayText": "Hero",
+          "Latest": true,
+          "Published": true,
+          "Owner": "40jmeeadhw633xstrx5daf3f4d",
+          "LiquidWidget": {},
+          "LayerMetadata": {
+            "RenderTitle": false,
+            "Position": 2,
+            "Zone": "Content",
+            "Layer": "HomePage"
+          },
+          "LiquidPart": {
+            "Liquid": "    <section id=\"home\" class=\"hero-section\">\r\n        <div class=\"container\">\r\n            <div class=\"row align-items-center\">\r\n                <div class=\"col-lg-8\">\r\n                    <div class=\"hero-content\">\r\n                        <h1 class=\"hero-title\">Sotirios Roussos</h1>\r\n                        <p class=\"hero-subtitle\">Independent AI &amp; technology advisor</p>\r\n                        <p class=\"lead\">I help teams decide what to build with AI, data and spatial systems — and build it to human measure. Twenty years from startup to enterprise, now through urbanit.</p>\r\n                        \r\n                        <div class=\"hero-stats d-none\">\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Years Experience</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">100+</span>\r\n                                <span class=\"stat-label\">Projects Delivered</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">20+</span>\r\n                                <span class=\"stat-label\">Team Members Led</span>\r\n                            </div>\r\n                            <div class=\"stat-item\">\r\n                                <span class=\"stat-number\">30%</span>\r\n                                <span class=\"stat-label\">Reduced Time-to-Market</span>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </section>\r\n"
           }
         }
       ]
