@@ -835,6 +835,26 @@ img {
     text-decoration: none;
 }
 
+.footer-links li:has(> [hidden]) {
+    display: none;
+}
+
+/* "Cookie settings" is a button (it opens the banner) styled like the footer links. */
+.footer-link-button {
+    font: inherit;
+    color: var(--ink-muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.footer-link-button:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
 .footer-links a:hover {
     color: var(--ink);
     text-decoration: underline;
@@ -845,6 +865,87 @@ img {
     margin: 0;
     font-size: 13px;
     color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------------ Cookie consent */
+/* A quiet bar at the bottom of the viewport: paper-raised, hairline on top, no red.
+   Accept and Reject look exactly the same, so neither is the "easy" choice. */
+.consent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1040;
+    background: var(--paper-raised);
+    color: var(--ink);
+    border-top: 1px solid var(--rule);
+    padding: var(--space-3) 0;
+}
+
+.consent[hidden] {
+    display: none;
+}
+
+.consent-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+}
+
+.consent-text {
+    flex: 1 1 32rem;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 22px;
+}
+
+.consent-text p {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--ink-muted);
+}
+
+.consent-title {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 650;
+    margin: 0 0 var(--space-1);
+    color: var(--ink);
+}
+
+.consent-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.consent-button {
+    min-width: 96px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+}
+
+.consent-button:hover {
+    background: var(--paper-deep);
+}
+
+@media (max-width: 575.98px) {
+    .consent-actions {
+        width: 100%;
+    }
+
+    .consent-button {
+        flex: 1 1 0;
+    }
 }
 
 /* ------------------------------------------------------------------ Small screens */

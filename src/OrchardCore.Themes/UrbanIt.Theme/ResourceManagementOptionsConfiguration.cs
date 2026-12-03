@@ -36,6 +36,12 @@ public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<R
             .DefineScript("urbanit-color-scheme")
             .SetUrl("~/UrbanIt.Theme/js/color-scheme.js", "~/UrbanIt.Theme/js/color-scheme.js")
             .SetVersion(Version);
+
+        // Cookie consent; loads Google Tag Manager only after the visitor accepts.
+        _manifest
+            .DefineScript("urbanit-consent")
+            .SetUrl("~/UrbanIt.Theme/js/consent.js", "~/UrbanIt.Theme/js/consent.js")
+            .SetVersion(Version);
     }
 
     public void Configure(ResourceManagementOptions options)

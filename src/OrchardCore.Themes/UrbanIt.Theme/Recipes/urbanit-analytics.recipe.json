@@ -1,0 +1,19 @@
+{
+  "name": "urbanit-analytics",
+  "displayName": "urbanit analytics (Google Tag Manager)",
+  "description": "Sets the Google Tag Manager container for this tenant. UrbanIt.Theme then shows a cookie consent banner and loads Tag Manager only after the visitor accepts. Run it on urbanit.gr only, never on a staging tenant, and only once the privacy policy describes analytics.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [ "urbanit" ],
+  "tags": [ "urbanit", "analytics" ],
+  "steps": [
+    {
+      "name": "Settings",
+      "UrbanItAnalyticsSettings": {
+        "GtmContainerId": "GTM-WNG7RD5X"
+      }
+    }
+  ]
+}
