@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using OrchardCore.ContentManagement.Handlers;
+using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Modules;
 using OrchardCore.ResourceManagement;
 
@@ -10,9 +13,21 @@ namespace UrbanIt.Theme;
 
 public sealed class Startup : StartupBase
 {
+    private readonly IShellConfiguration _shellConfiguration;
+
+    public Startup(IShellConfiguration shellConfiguration)
+    {
+        _shellConfiguration = shellConfiguration;
+    }
+
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddTransient<IConfigureOptions<ResourceManagementOptions>, ResourceManagementOptionsConfiguration>();
+
+        // Ping IndexNow when public pages or posts are published, unpublished or deleted (urbanit.gr only).
+        services.Configure<IndexNowOptions>(options => _shellConfiguration.GetSection("UrbanIt_IndexNow").Bind(options));
+        services.AddHttpClient(IndexNowContentHandler.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15));
+        services.AddScoped<IContentHandler, IndexNowContentHandler>();
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
@@ -37,5 +52,8 @@ public sealed class Startup : StartupBase
 
             await next();
         });
+
+        // A Markdown map of the site for AI assistants (https://llmstxt.org).
+        routes.MapGet("/llms.txt", LlmsTxt.WriteAsync);
     }
 }
