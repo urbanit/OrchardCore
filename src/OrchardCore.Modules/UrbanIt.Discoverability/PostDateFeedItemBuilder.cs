@@ -3,7 +3,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.Feeds;
 using OrchardCore.Feeds.Models;
 
-namespace UrbanIt.Theme;
+namespace UrbanIt.Discoverability;
 
 /// <summary>
 /// A post's date on this site is its Created date (editors set it in the admin); Published only records when it

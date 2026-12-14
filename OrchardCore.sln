@@ -537,6 +537,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bootstrap5.OrchardCore", "s
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrbanIt.Theme", "src\OrchardCore.Themes\UrbanIt.Theme\UrbanIt.Theme.csproj", "{6E3B6F2A-1C4D-4E8B-9A57-0B2D5C7E9F31}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrbanIt.Discoverability", "src\OrchardCore.Modules\UrbanIt.Discoverability\UrbanIt.Discoverability.csproj", "{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1425,6 +1427,10 @@ Global
 		{6E3B6F2A-1C4D-4E8B-9A57-0B2D5C7E9F31}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6E3B6F2A-1C4D-4E8B-9A57-0B2D5C7E9F31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6E3B6F2A-1C4D-4E8B-9A57-0B2D5C7E9F31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1671,6 +1677,7 @@ Global
 		{7B18DD99-A7BB-4297-8679-D87289758756} = {F23AC6C2-DE44-4699-999D-3C478EF3D691}
 		{CBCD185E-254F-C9C8-84F8-1D7C3D807075} = {AF3BADEA-CC93-4116-B3C1-F8D074EBEE4F}
 		{6E3B6F2A-1C4D-4E8B-9A57-0B2D5C7E9F31} = {AF3BADEA-CC93-4116-B3C1-F8D074EBEE4F}
+		{7C1E5A42-3B9D-4F6E-8A21-D4C0B5E9F713} = {90030E85-0C4F-456F-B879-443E8A3F220D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {46A1D25A-78D1-4476-9CBF-25B75E296341}

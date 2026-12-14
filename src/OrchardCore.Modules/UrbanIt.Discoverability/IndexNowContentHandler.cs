@@ -5,9 +5,8 @@ using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.Environment.Shell.Scope;
-using OrchardCore.Settings;
 
-namespace UrbanIt.Theme;
+namespace UrbanIt.Discoverability;
 
 /// <summary>
 /// Tells IndexNow (Bing, Yandex, Seznam, Naver...) when a public page or post is published, unpublished or deleted,
@@ -18,16 +17,16 @@ public sealed class IndexNowContentHandler : ContentHandlerBase
 {
     internal const string HttpClientName = "UrbanIt.IndexNow";
 
-    private readonly ISiteService _siteService;
+    private readonly DiscoverabilitySettingsAccessor _settings;
     private readonly IndexNowOptions _options;
     private readonly ILogger _logger;
     private readonly HashSet<string> _urls = new(StringComparer.Ordinal);
     private string _host;
     private string _origin;
 
-    public IndexNowContentHandler(ISiteService siteService, IOptions<IndexNowOptions> options, ILogger<IndexNowContentHandler> logger)
+    public IndexNowContentHandler(DiscoverabilitySettingsAccessor settings, IOptions<IndexNowOptions> options, ILogger<IndexNowContentHandler> logger)
     {
-        _siteService = siteService;
+        _settings = settings;
         _options = options.Value;
         _logger = logger;
     }
@@ -40,12 +39,18 @@ public sealed class IndexNowContentHandler : ContentHandlerBase
 
     private async Task QueueAsync(ContentItem item)
     {
-        if (item == null || !SitePages.IsPublicType(item.ContentType))
+        if (item == null)
         {
             return;
         }
 
-        var site = await _siteService.GetSiteSettingsAsync();
+        var (site, settings) = await _settings.GetAsync();
+
+        if (!SitePages.IsPublicType(settings, item.ContentType))
+        {
+            return;
+        }
+
         var origin = SitePages.Origin(site);
         var url = SitePages.Url(item, site, origin);
 

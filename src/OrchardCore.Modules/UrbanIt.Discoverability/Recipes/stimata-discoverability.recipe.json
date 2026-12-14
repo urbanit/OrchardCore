@@ -1,0 +1,269 @@
+{
+  "name": "stimata-discoverability",
+  "displayName": "stimata.gr: discoverability (sitemap, llms.txt, JSON-LD, hreflang, IndexNow)",
+  "description": "For the stimatagr tenant only. Enables UrbanIt.Discoverability with stimata.gr's settings (www redirect, /llms.txt, Hotel JSON-LD, hreflang, IndexNow), adds the SEO part to the Page type so each page can have its own title and meta description, and adds /sitemap.xml for the Page type. Changes no page content. Safe to rerun.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "urbanit"
+  ],
+  "tags": [
+    "seo",
+    "sitemap"
+  ],
+  "steps": [
+    {
+      "name": "Feature",
+      "enable": [
+        "OrchardCore.Seo",
+        "OrchardCore.Sitemaps",
+        "OrchardCore.ContentLocalization.Sitemaps",
+        "UrbanIt.Discoverability"
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Page",
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "10"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": []
+    },
+    {
+      "name": "Settings",
+      "DiscoverabilitySettings": {
+        "RedirectWww": true,
+        "PageTypes": [
+          "Page"
+        ],
+        "PostTypes": [],
+        "LlmsTxt": true,
+        "LlmsTitle": "Stimata Kythnos",
+        "LlmsSummary": "Seven cave suites on Flampouria beach, Kythnos (Cyclades, Greece). / Επτά υπόσκαφες σουίτες στην παραλία Φλαμπούρια, Κύθνος.",
+        "LlmsIntro": "Stimata is a small hotel on the west coast of Kythnos, open since 2023. The site is in English and Greek.\nΤο Stimata είναι ένα μικρό ξενοδοχείο στη δυτική ακτή της Κύθνου, από το 2023. Ο ιστότοπος είναι στα αγγλικά και στα ελληνικά.\nContact / Επικοινωνία: info@stimata.gr, reservations@stimata.gr, +30 211 333 2306. Home: {origin}/",
+        "PinnedPaths": [
+          "/el",
+          "/en/accommodation",
+          "/el/accommodation"
+        ],
+        "PagesHeading": "Pages",
+        "PostsHeading": "Articles",
+        "CultureHeadings": {
+          "en": "English",
+          "el": "Ελληνικά"
+        },
+        "ElsewhereHeading": "Elsewhere / Αλλού",
+        "Elsewhere": [
+          {
+            "Name": "Facebook",
+            "Url": "https://www.facebook.com/stimata"
+          },
+          {
+            "Name": "Instagram",
+            "Url": "https://www.instagram.com/stimatakythnos/"
+          }
+        ],
+        "Hreflang": true,
+        "StructuredData": [
+          {
+            "Paths": [
+              "/",
+              "/en"
+            ],
+            "Data": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://stimata.gr/#website",
+                  "url": "https://stimata.gr/",
+                  "name": "Stimata Kythnos",
+                  "inLanguage": [
+                    "en",
+                    "el"
+                  ],
+                  "publisher": {
+                    "@id": "https://stimata.gr/#hotel"
+                  }
+                },
+                {
+                  "@type": "WebPage",
+                  "@id": "https://stimata.gr/#webpage",
+                  "url": "https://stimata.gr/",
+                  "inLanguage": "en",
+                  "isPartOf": {
+                    "@id": "https://stimata.gr/#website"
+                  },
+                  "about": {
+                    "@id": "https://stimata.gr/#hotel"
+                  }
+                },
+                {
+                  "@type": "Hotel",
+                  "@id": "https://stimata.gr/#hotel",
+                  "name": "Stimata Kythnos",
+                  "url": "https://stimata.gr/",
+                  "image": "https://stimata.gr/media/carousel/stimata_slide_01.jpg",
+                  "logo": "https://stimata.gr/media/site/stimata_logo_b.png",
+                  "telephone": "+30 211 333 2306",
+                  "email": "info@stimata.gr",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Flampouria",
+                    "addressLocality": "Kythnos",
+                    "postalCode": "84006",
+                    "addressRegion": "Cyclades",
+                    "addressCountry": "GR"
+                  },
+                  "hasMap": "https://goo.gl/maps/42bWAoVmVZ2NFC5v5",
+                  "numberOfRooms": 7,
+                  "amenityFeature": [
+                    {
+                      "@type": "LocationFeatureSpecification",
+                      "name": "Breakfast",
+                      "value": true
+                    },
+                    {
+                      "@type": "LocationFeatureSpecification",
+                      "name": "Sea view",
+                      "value": true
+                    }
+                  ],
+                  "sameAs": [
+                    "https://www.facebook.com/stimata",
+                    "https://www.instagram.com/stimatakythnos/"
+                  ],
+                  "description": "Seven cave suites built into the beach at Flampouria, west Kythnos: private sea-view balconies, Aegean sunsets and a traditional Greek breakfast."
+                }
+              ]
+            }
+          },
+          {
+            "Paths": [
+              "/el"
+            ],
+            "Data": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://stimata.gr/#website",
+                  "url": "https://stimata.gr/",
+                  "name": "Stimata Kythnos",
+                  "inLanguage": [
+                    "en",
+                    "el"
+                  ],
+                  "publisher": {
+                    "@id": "https://stimata.gr/#hotel"
+                  }
+                },
+                {
+                  "@type": "WebPage",
+                  "@id": "https://stimata.gr/el#webpage",
+                  "url": "https://stimata.gr/el",
+                  "inLanguage": "el",
+                  "isPartOf": {
+                    "@id": "https://stimata.gr/#website"
+                  },
+                  "about": {
+                    "@id": "https://stimata.gr/#hotel"
+                  }
+                },
+                {
+                  "@type": "Hotel",
+                  "@id": "https://stimata.gr/#hotel",
+                  "name": "Stimata Κύθνος",
+                  "url": "https://stimata.gr/",
+                  "image": "https://stimata.gr/media/carousel/stimata_slide_01.jpg",
+                  "logo": "https://stimata.gr/media/site/stimata_logo_b.png",
+                  "telephone": "+30 211 333 2306",
+                  "email": "info@stimata.gr",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Flampouria",
+                    "addressLocality": "Kythnos",
+                    "postalCode": "84006",
+                    "addressRegion": "Cyclades",
+                    "addressCountry": "GR"
+                  },
+                  "hasMap": "https://goo.gl/maps/42bWAoVmVZ2NFC5v5",
+                  "numberOfRooms": 7,
+                  "amenityFeature": [
+                    {
+                      "@type": "LocationFeatureSpecification",
+                      "name": "Breakfast",
+                      "value": true
+                    },
+                    {
+                      "@type": "LocationFeatureSpecification",
+                      "name": "Sea view",
+                      "value": true
+                    }
+                  ],
+                  "sameAs": [
+                    "https://www.facebook.com/stimata",
+                    "https://www.instagram.com/stimatakythnos/"
+                  ],
+                  "description": "Επτά υπόσκαφες σουίτες χτισμένες στην παραλία στα Φλαμπούρια της δυτικής Κύθνου, με ιδιωτικά μπαλκόνια με θέα στη θάλασσα, ηλιοβασίλεμα και παραδοσιακό πρωινό.",
+                  "alternateName": "Stimata Kythnos"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sitemaps",
+      "data": [
+        {
+          "$type": "OrchardCore.Sitemaps.Models.Sitemap, OrchardCore.Sitemaps.Abstractions",
+          "SitemapId": "4stimatasitemap2026dec14",
+          "Identifier": "4stimatasitemapdoc2026dec14",
+          "Name": "stimata",
+          "Enabled": true,
+          "Path": "sitemap.xml",
+          "SitemapSources": [
+            {
+              "$type": "OrchardCore.Sitemaps.Models.ContentTypesSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "4stimatasitemapsrc2026dec14",
+              "IndexAll": false,
+              "LimitItems": false,
+              "ChangeFrequency": "Monthly",
+              "Priority": 5,
+              "ContentTypes": [
+                {
+                  "ContentTypeName": "Page",
+                  "ChangeFrequency": "Monthly",
+                  "Priority": 7
+                }
+              ],
+              "LimitedContentType": {
+                "ContentTypeName": null,
+                "ChangeFrequency": "Daily",
+                "Priority": 0,
+                "Skip": 0,
+                "Take": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
