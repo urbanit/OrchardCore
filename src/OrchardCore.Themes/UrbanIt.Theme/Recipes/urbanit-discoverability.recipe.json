@@ -1,0 +1,48 @@
+{
+  "name": "urbanit-discoverability",
+  "displayName": "urbanit: sitemap for search engines",
+  "description": "Enables Sitemaps and adds /sitemap.xml with the site's pages and blog posts. robots.txt lists the sitemap once the site's Base URL is set (Settings > General). Safe to rerun: it changes no content.",
+  "author": "urbanit",
+  "website": "https://urbanit.gr",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [ "urbanit" ],
+  "tags": [ "seo", "sitemap" ],
+  "steps": [
+    {
+      "name": "Feature",
+      "enable": [ "OrchardCore.Seo", "OrchardCore.Sitemaps" ]
+    },
+    {
+      "name": "Sitemaps",
+      "data": [
+        {
+          "$type": "OrchardCore.Sitemaps.Models.Sitemap, OrchardCore.Sitemaps.Abstractions",
+          "SitemapId": "4urbanitsitemap2026dec14",
+          "Identifier": "4urbanitsitemapdoc2026dec14",
+          "Name": "urbanit",
+          "Enabled": true,
+          "Path": "sitemap.xml",
+          "SitemapSources": [
+            {
+              "$type": "OrchardCore.Sitemaps.Models.ContentTypesSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "4urbanitsitemapsrc2026dec14",
+              "IndexAll": false,
+              "LimitItems": false,
+              "ChangeFrequency": "Weekly",
+              "Priority": 5,
+              "ContentTypes": [
+                { "ContentTypeName": "MarkDownPage", "ChangeFrequency": "Weekly", "Priority": 10 },
+                { "ContentTypeName": "FlowPage", "ChangeFrequency": "Monthly", "Priority": 7 },
+                { "ContentTypeName": "LiquidPage", "ChangeFrequency": "Yearly", "Priority": 3 },
+                { "ContentTypeName": "Blog", "ChangeFrequency": "Weekly", "Priority": 7 },
+                { "ContentTypeName": "BlogPost", "ChangeFrequency": "Monthly", "Priority": 6 }
+              ],
+              "LimitedContentType": { "ContentTypeName": null, "ChangeFrequency": "Daily", "Priority": 0, "Skip": 0, "Take": 0 }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

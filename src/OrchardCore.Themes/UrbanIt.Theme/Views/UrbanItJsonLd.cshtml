@@ -1,0 +1,60 @@
+@using System.Text.Json
+@using System.Text.Json.Nodes
+@*
+    Structured data (schema.org JSON-LD) for search engines and AI assistants.
+    Home: the WebSite and the Person behind it. About (/whoami): a ProfilePage about that Person.
+    Blog posts carry their own BlogPosting block (Content-BlogPost.cshtml), which points at the same Person by @id.
+*@
+@{
+    var origin = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.PathBase}";
+    var path = Context.Request.Path.Value?.TrimEnd('/') ?? string.Empty;
+
+    JsonObject Person() => new()
+    {
+        ["@type"] = "Person",
+        ["@id"] = origin + "/#person",
+        ["name"] = "Sotirios Roussos",
+        ["jobTitle"] = "Independent AI and technology advisor",
+        ["url"] = origin + "/whoami",
+        ["worksFor"] = new JsonObject { ["@type"] = "Organization", ["name"] = "urbanit", ["url"] = origin + "/" },
+        ["address"] = new JsonObject { ["@type"] = "PostalAddress", ["addressCountry"] = "GR" },
+        ["knowsAbout"] = new JsonArray("Artificial intelligence", "Software architecture", "Geospatial data", "Orchard Core", "GeoMesa"),
+        ["sameAs"] = new JsonArray("https://www.linkedin.com/in/urbanit/", "https://github.com/urbanit/"),
+    };
+
+    JsonNode data = null;
+
+    if (path.Length == 0)
+    {
+        data = new JsonObject
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new JsonArray(
+                new JsonObject
+                {
+                    ["@type"] = "WebSite",
+                    ["@id"] = origin + "/#website",
+                    ["url"] = origin + "/",
+                    ["name"] = "urbanit",
+                    ["description"] = "Technology, to human measure.",
+                    ["inLanguage"] = "en",
+                    ["publisher"] = new JsonObject { ["@id"] = origin + "/#person" },
+                },
+                Person()),
+        };
+    }
+    else if (string.Equals(path, "/whoami", StringComparison.OrdinalIgnoreCase))
+    {
+        data = new JsonObject
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "ProfilePage",
+            ["url"] = origin + "/whoami",
+            ["mainEntity"] = Person(),
+        };
+    }
+}
+@if (data != null)
+{
+    <script type="application/ld+json">@Html.Raw(data.ToJsonString())</script>
+}

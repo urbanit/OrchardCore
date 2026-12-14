@@ -1,8 +1,43 @@
 @using OrchardCore.Mvc.Utilities
+@using System.Text.Json.Nodes
 @*
     A blog post: Literata body text at a ~68ch reading measure. The post title is shown here because the
     site's TitlePart template hides titles everywhere (pages carry their own headings, posts do not).
+    On the post's own page it also emits a schema.org BlogPosting block whose author is the site's Person.
 *@
+@if (Model.Metadata.DisplayType == "Detail")
+{
+    ContentItem post = Model.ContentItem;
+    JsonObject content = post.Content;
+    var origin = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.PathBase}";
+    var postPath = content?["AutoroutePart"]?["Path"]?.GetValue<string>();
+    var postUrl = string.IsNullOrEmpty(postPath) ? origin + Context.Request.Path : $"{origin}/{postPath.TrimStart('/')}";
+    var description = content?["SeoMetaPart"]?["MetaDescription"]?.GetValue<string>();
+    var person = new JsonObject { ["@type"] = "Person", ["@id"] = origin + "/#person", ["name"] = "Sotirios Roussos", ["url"] = origin + "/whoami" };
+
+    var posting = new JsonObject
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "BlogPosting",
+        ["headline"] = post.DisplayText,
+        ["url"] = postUrl,
+        ["mainEntityOfPage"] = postUrl,
+        ["datePublished"] = (post.PublishedUtc ?? post.CreatedUtc)?.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+        ["dateModified"] = (post.ModifiedUtc ?? post.PublishedUtc)?.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+        ["author"] = person,
+        ["publisher"] = person.DeepClone(),
+        ["image"] = origin + Url.Content("~/UrbanIt.Theme/img/og-image.png"),
+        ["inLanguage"] = "en",
+        ["isPartOf"] = new JsonObject { ["@type"] = "Blog", ["url"] = origin + "/blog" },
+    };
+
+    if (!string.IsNullOrWhiteSpace(description))
+    {
+        posting["description"] = description;
+    }
+
+    <script type="application/ld+json">@Html.Raw(posting.ToJsonString())</script>
+}
 <div class="container page-container">
     <article class="content-item blog-post prose">
         <header class="post-header">
