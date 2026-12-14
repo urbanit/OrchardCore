@@ -22,7 +22,7 @@
         ["headline"] = post.DisplayText,
         ["url"] = postUrl,
         ["mainEntityOfPage"] = postUrl,
-        ["datePublished"] = (post.PublishedUtc ?? post.CreatedUtc)?.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+        ["datePublished"] = (post.CreatedUtc ?? post.PublishedUtc)?.ToString("yyyy-MM-ddTHH:mm:ssZ"),
         ["dateModified"] = (post.ModifiedUtc ?? post.PublishedUtc)?.ToString("yyyy-MM-ddTHH:mm:ssZ"),
         ["author"] = person,
         ["publisher"] = person.DeepClone(),

@@ -39,6 +39,9 @@ internal static class SitePages
         return string.IsNullOrWhiteSpace(path) ? null : $"{origin}/{path.TrimStart('/')}";
     }
 
+    /// <summary>The post's date as shown to readers: Created (set by the editor), falling back to Published.</summary>
+    public static DateTime? PostDate(ContentItem item) => item.CreatedUtc ?? item.PublishedUtc;
+
     public static string MetaDescription(ContentItem item)
     {
         JsonObject content = item.Content;

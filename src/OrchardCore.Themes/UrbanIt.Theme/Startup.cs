@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.Environment.Shell.Configuration;
+using OrchardCore.Feeds;
 using OrchardCore.Modules;
 using OrchardCore.ResourceManagement;
 
@@ -28,6 +29,9 @@ public sealed class Startup : StartupBase
         services.Configure<IndexNowOptions>(options => _shellConfiguration.GetSection("UrbanIt_IndexNow").Bind(options));
         services.AddHttpClient(IndexNowContentHandler.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(15));
         services.AddScoped<IContentHandler, IndexNowContentHandler>();
+
+        // RSS pubDate = the post's Created date, as on the site.
+        services.AddScoped<IFeedItemBuilder, PostDateFeedItemBuilder>();
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

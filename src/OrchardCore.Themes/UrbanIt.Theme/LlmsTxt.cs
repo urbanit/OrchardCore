@@ -43,7 +43,7 @@ internal static class LlmsTxt
             .ThenBy(x => x.Item.DisplayText, StringComparer.OrdinalIgnoreCase);
         var posts = entries
             .Where(x => x.Item.ContentType == SitePages.PostType)
-            .OrderByDescending(x => x.Item.PublishedUtc ?? x.Item.CreatedUtc);
+            .OrderByDescending(x => SitePages.PostDate(x.Item));
 
         var text = new StringBuilder();
         text.Append("# ").AppendLine(string.IsNullOrWhiteSpace(site.SiteName) ? "urbanit" : site.SiteName).AppendLine();
@@ -86,7 +86,7 @@ internal static class LlmsTxt
     {
         text.Append("- [").Append(item.DisplayText).Append("](").Append(url).Append(')');
 
-        var published = item.PublishedUtc ?? item.CreatedUtc;
+        var published = SitePages.PostDate(item);
         if (date && published.HasValue)
         {
             text.Append(" (").Append(published.Value.ToString("yyyy-MM-dd")).Append(')');
